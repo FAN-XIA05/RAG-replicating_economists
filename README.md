@@ -1,4 +1,3 @@
-<img width="2392" height="1492" alt="Image 01-12-2026 at 21 24" src="https://github.com/user-attachments/assets/2c5b91d4-e0f1-46f3-b561-329c3bc88fd2" />
 # Markdown RAG Pipeline with BGE-M3 and ChromaDB
 A lightweight Retrieval-Augmented Generation (RAG) pipeline for Markdown documents. The project supports Markdown header-aware chunking, token-based chunking, BGE-M3 embeddings, and ChromaDB vector storage.
 ## Features
