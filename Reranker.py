@@ -4,9 +4,8 @@ from config import RERANKER_NAME
 
 reranker = FlagReranker(
     RERANKER_NAME,
-    use_fp16=False,   # Mac 不建议 True
+    use_fp16=False,
 )
-
 
 def rerank(query: str, documents: list[str]):
 

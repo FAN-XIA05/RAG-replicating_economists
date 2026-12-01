@@ -7,7 +7,6 @@ collection = client.get_collection(COLLECTION_NAME)
 
 embedder = embed
 
-
 def search(query: str, top_k: int = 20):
     """
     Search similar chunks from ChromaDB.

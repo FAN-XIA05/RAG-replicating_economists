@@ -13,15 +13,14 @@ def build_ids(metadatas: list[dict]) -> list[str]:
 
 
 def embed_with_retry(texts: list[str], max_retries: int = 3) -> np.ndarray:
-    """带重试的 embedding，VPN 不稳定时自动重试"""
     for attempt in range(max_retries):
         try:
             return embed(texts)
         except Exception as e:
             if attempt == max_retries - 1:
                 raise
-            wait = 2 ** attempt  # 指数退避: 1s, 2s, 4s
-            print(f"  ⚠️  Embedding failed ({e}), retrying in {wait}s... ({attempt+1}/{max_retries})")
+            wait = 2 ** attempt
+            print(f" Embedding failed ({e}), retrying in {wait}s... ({attempt+1}/{max_retries})")
             time.sleep(wait)
 
 
@@ -45,7 +44,7 @@ def ingest_markdown_to_chroma(
         metadata={"hnsw:space": "cosine"},
     )
 
-    # 断点续传：先查库里已有的 ID
+    # Resuming from a breakpoint: First, check the database for existing IDs.
     existing_ids = set()
     try:
         existing_ids = set(collection.get()["ids"])
@@ -53,7 +52,7 @@ def ingest_markdown_to_chroma(
     except Exception:
         pass
 
-    # 过滤已存在的
+    # Filtering out existing items
     new_docs = [d for d in documents if build_ids([d.metadata])[0] not in existing_ids]
     print(f"New chunks to ingest: {len(new_docs)}")
 
@@ -61,7 +60,7 @@ def ingest_markdown_to_chroma(
         print("Nothing new to ingest.")
         return len(existing_ids)
 
-    # 减小 batch size 降低失败概率（如果 BATCH_SIZE=100，改成 20）
+    # Reducing the batch size
     SAFE_BATCH_SIZE = min(BATCH_SIZE, 20)
 
     for start in tqdm(range(0, len(new_docs), SAFE_BATCH_SIZE), desc="Ingesting"):
@@ -79,7 +78,7 @@ def ingest_markdown_to_chroma(
                 embeddings=embeddings.tolist(),
             )
         except Exception as e:
-            print(f"\n❌ Failed at batch {start}-{start+SAFE_BATCH_SIZE}: {e}")
+            print(f"\nFailed at batch {start}-{start+SAFE_BATCH_SIZE}: {e}")
             print("You can re-run the script later, it will resume from here.")
             raise
 
@@ -89,16 +88,3 @@ def ingest_markdown_to_chroma(
 
 if __name__ == "__main__":
     ingest_markdown_to_chroma()
-
-
-
-
-import chromadb
-client = chromadb.PersistentClient(path="./chroma_db")
-col = client.get_collection("markdown_docs")
-print(f"库里已有: {col.count()} 条")
-
-# 看最后一条的 chunk_id 是多少
-results = col.get(limit=1, offset=col.count()-1, include=["metadatas"])
-if results["metadatas"]:
-    print(f"最后入库的 chunk_id: {results['metadatas'][0]['chunk_id']}")

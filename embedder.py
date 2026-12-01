@@ -23,12 +23,6 @@ model = SentenceTransformer(
 # Embedding Function
 def embed(texts):
 
-    """
-    texts: List[str]
-    return:
-        numpy.ndarray
-    """
-
     embeddings = model.encode(
         texts,
         batch_size=32,
