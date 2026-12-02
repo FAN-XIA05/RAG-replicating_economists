@@ -16,6 +16,7 @@ A modular Retrieval-Augmented Generation (RAG) pipeline engineered to replicate 
 	- Cross-LLM Inference (DeepSeek & Kimi): Synthesizes user queries, reranked evidence, and evolved deductive instructions across multiple foundation models to audit economic policies with verifiable citations.
 
 ## Project Structure
+```text
 md_rag/
 ├── config.py             # Model parameters, chunk sizes (700/120), and API configurations
 ├── chunker.py            # Header-aware, paragraph-aware, and token-based splitting (with table/code preservation)
@@ -26,6 +27,7 @@ md_rag/
 ├── darwin_evolve.py      # Evolutionary optimization loop for refining skill.md instructions
 ├── input_md/             # Source Markdown publications and policy documents
 └── chroma_db/            # Persistent ChromaDB vector store
+```
 
 ## Core Architecture (Retrieval $\rightarrow$ Augmented $\rightarrow$ Generation)
 
