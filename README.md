@@ -11,6 +11,8 @@ A lightweight Retrieval-Augmented Generation (RAG) pipeline for Markdown documen
 - BGE-M3 embeddings
 - ChromaDB vector database
 - Semantic search
+- Query with Reranker
+- Skill.md taking Keynes as an example
 
 ## Project Structure
 - md_rag/
