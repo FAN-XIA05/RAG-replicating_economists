@@ -102,7 +102,7 @@ RERANKER_NAME = "BAAI/bge-reranker-v2-m3"
 
 ### Skill.md
 
-### Result
+### Results
 
 Question: How did Keynes criticize the Treaty of Versailles?
 
