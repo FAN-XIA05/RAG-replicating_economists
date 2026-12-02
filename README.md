@@ -1,65 +1,53 @@
-# Markdown RAG Pipeline with BGE-M3 and ChromaDB
-A lightweight Retrieval-Augmented Generation (RAG) pipeline for Markdown documents. The project supports Markdown header-aware chunking, token-based chunking, BGE-M3 embeddings, and ChromaDB vector storage.
+# Markdown RAG Pipeline with BGE-M3, Reranking & Evolutionary Reasoning
+
+A modular Retrieval-Augmented Generation (RAG) pipeline engineered to replicate historical and contemporary economists' deductive reasoning over Markdown documents. Combining structure-aware document ingestion, two-stage precision retrieval (`BAAI/bge-m3` + `BAAI/bge-reranker-v2-m3`), ChromaDB storage, and Darwinian prompt evolution (`darwin_evolve.py`), this framework grounds LLMs (DeepSeek & Kimi) in verifiable primary sources rather than statistical guesswork.
+
 ## Features
 
-- Markdown Header-aware chunking
-- Token-based chunking (700 / 120 overlap)
-- Paragraph-aware splitting
-- Code block preservation
-- Table preservation
-- Metadata generation
-- BGE-M3 embeddings
-- ChromaDB vector database
-- Semantic search
-- Query with Reranker
-- Skill.md taking Keynes as an example
+- Structure-Preserving Ingestion & Retrieval
+	- Hierarchical Hybrid Chunking: Combines Markdown header-aware and paragraph-aware splitting with token-based chunking (700 tokens / 120-token overlap) to maintain semantic continuity across long-form economic texts.
+	- Empirical Data Preservation: Explicitly detects and preserves tables and code blocks intact during ingestion, ensuring macroeconomic indicators, equations, and statistical datasets are never fragmented.
+	- Automated Metadata Indexing: Generates and attaches structured metadata (e.g., author, publication) inside a persistent ChromaDB vector store for traceable retrieval.
+	- Two-Stage Precision Search: Pairs BAAI/bge-m3 dense/multi-granular embeddings with BAAI/bge-reranker-v2-m3 cross-encoder reranking to filter out noise and pass only high-precision theoretical and empirical context downstream.
+- Evolutionary Cognitive Augmentation
+	- Deductive Reasoning Blueprints (SKILL.md): Injects structured economic axioms and causal reasoning rules (modeled on thinkers such as John Maynard Keynes) alongside retrieved context to enforce step-by-step economic deduction over generic statistical prediction.
+	- Darwinian Prompt Optimization (darwin_evolve.py): Iteratively mutates, evaluates, and selects higher-performing reasoning instructions in SKILL.md, systematically reducing hallucinations and improving adherence to real economic mechanisms.
+- Multi-Model Policy Generation
+	- Cross-LLM Inference (DeepSeek & Kimi): Synthesizes user queries, reranked evidence, and evolved deductive instructions across multiple foundation models to audit economic policies with verifiable citations.
 
 ## Project Structure
-- md_rag/
+md_rag/
+├── config.py             # Model parameters, chunk sizes (700/120), and API configurations
+├── chunker.py            # Header-aware, paragraph-aware, and token-based splitting (with table/code preservation)
+├── embedder.py           # BAAI/bge-m3 embedding generation
+├── ingest.py             # Document processing, metadata generation, and ChromaDB indexing
+├── querywReranker.py     # Semantic search + BAAI/bge-reranker-v2-m3 cross-encoder reranking + LLM inference
+├── skill.md              # Deductive economic reasoning blueprint (e.g., Keynesian framework)
+├── darwin_evolve.py      # Evolutionary optimization loop for refining skill.md instructions
+├── input_md/             # Source Markdown publications and policy documents
+└── chroma_db/            # Persistent ChromaDB vector store
 
-- config.py
+## Core Architecture (Retrieval $\rightarrow$ Augmented $\rightarrow$ Generation)
 
-- chunker.py
-
-- embedder.py
-
-- ingest.py
-
-- querywReranker.py
-
-- input_md/
-
-- chroma_db/
-
-- skill.md
-
-- darwin_evolve.py
-
-## The Pipeline⭐️
-Markdown Files
-        │
-        ▼
-Header Splitter
-        │
-        ▼
-Paragraph-aware Chunking
-        │
-        ▼
-Token-based Chunking
-        │
-        ▼
-Metadata Generation
-        │
-        ▼
-BGE-M3 Embedding
-        │
-        ▼
-ChromaDB
-        │
-        ▼
-Semantic Search
-
-skill.md is used to guide LLM generate answers, and it constantly evolves through darwin_evolve.py. [Big shoutout to [Darwin](https://github.com/alchaincyf/darwin-skill)]
+Markdown Files (input_md/)
+       │
+       ▼
+Structure-Aware Chunking (Header $\rightarrow$ Paragraph $\rightarrow$ 700/120 Tokens + Code/Table Preservation)
+       │
+       ▼
+Metadata Generation & BGE-M3 Embeddings (embedder.py)
+       │
+       ▼
+ChromaDB Vector Storage (chroma_db/)
+       │
+       ▼
+Two-Stage Retrieval: Semantic Search $\rightarrow$ BGE-Reranker-v2-m3 (querywReranker.py)
+       │
+       ▼
+Cognitive Augmentation: Evolved Deductive Blueprints (skill.md $\leftarrow$ darwin_evolve.py)
+       │
+       ▼
+Multi-LLM Policy Synthesis (DeepSeek & Kimi)
 
 ## Installation
 git clone ...
@@ -100,7 +88,10 @@ CHUNK_OVERLAP = 120
 
 RERANKER_NAME = "BAAI/bge-reranker-v2-m3"
 
-### Skill.md
+## Augmentation
+- SKILL.md
+
+- darwin_evolve.py
 
 ## Results
 
